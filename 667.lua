@@ -1,4 +1,4 @@
-﻿-- ======================================================================
+-- ======================================================================
 -- R_0BYX HACKER
 -- ======================================================================
 
@@ -10,12 +10,11 @@ local LocalPlayer = Players.LocalPlayer
 local Camera = workspace.CurrentCamera
 local Mouse = LocalPlayer:GetMouse()
 
-local character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
-local playerGui = LocalPlayer:WaitForChild("PlayerGui", 30)
+-- Безопасно ждем прогрузки персонажа и интерфейса
+repeat task.wait() until LocalPlayer.Character and LocalPlayer:FindFirstChild("PlayerGui")
 
-if not playerGui then
-    return
-end
+local character = LocalPlayer.Character
+local playerGui = LocalPlayer:WaitForChild("PlayerGui")
 
 local State = {
     NoClip = false,
@@ -57,7 +56,7 @@ MainFrame.Visible = true
 local Title = Instance.new("TextLabel", MainFrame)
 Title.Size = UDim2.new(0.6, 0, 0, 30)
 Title.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
-Title.Text = "  R_0BYX HACKER"
+Title.Text = "   R_0BYX HACKER"
 Title.TextColor3 = Color3.fromRGB(255, 105, 180)
 Title.TextXAlignment = Enum.TextXAlignment.Left
 
